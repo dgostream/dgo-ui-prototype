@@ -27,23 +27,16 @@ Use this when cloning the repo on a new machine or onboarding another team. Work
 
 ---
 
-## 4. Environment file (critical)
+## 4. Local environment
 
-- [ ]  From the template: **`cp .env.example create .env.local`** 
-- [ ] File **`.env.local`** exists in the **project root** (same level as `package.json`).  
-  **Note:** `.env.local` is gitignored — it is **not** in the repo; every developer must create it.
-
-### 4a. Required for app + CMS to work
-
-NEXT_PUBLIC_SANITY_PROJECT_ID=xt7epabe
-NEXT_PUBLIC_SANITY_DATASET=production
-NEXT_PUBLIC_SANITY_API_VERSION=2024-02-05
-SANITY_API_WRITE_TOKEN=
-
-
-- [ ] Save `.env.local` and **restart** `npm run dev` after any change (Next.js reads env at startup).
-
-
+- [ ] Copy `.env.example` to `.env.local` in the project root.
+- [ ] Set the public project ID and dataset for an approved development
+  project. Use the default API version unless your project requires another.
+- [ ] Leave `SANITY_API_WRITE_TOKEN` empty for read-only use. If an approved
+  server-side task needs write access, obtain a scoped credential through
+  the team's secret manager. Keep it out of documentation, source control,
+  client bundles and all `NEXT_PUBLIC_` variables.
+- [ ] Restart `npm run dev` after changing local settings.
 
 ## 6. Verify install (optional but recommended)
 
